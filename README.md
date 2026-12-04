@@ -9,7 +9,7 @@ Unofficial, browser-based practice for the Microsoft Azure Administrator (AZ-104
 | File | Purpose |
 |---|---|
 | `index.html` | Landing page linking to the quiz and the study guide. |
-| `az-quiz.html` | Practice quiz: 568 imported questions, 423 of them scored, plus 164 modernized scenarios. Each answer includes an explanation and Microsoft Learn references. |
+| `az-quiz.html` | Practice quiz with 423 scored questions, plus a library of 568 imported questions (169 with documented answers; 164 scenarios rewritten for current services). Every answer resolution links to Microsoft Learn. |
 | `azure-learning-material.html` | Study guide that links back to the quiz. |
 
 Every page is a standalone static HyperText Markup Language (HTML) file with embedded scripts and images. No build step, server, or account is needed.
