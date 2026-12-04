@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Administrator - AZ-104 learning material</title>
+<style>
+:root{color-scheme:light;--ink:#172b44;--blue:#0067b8;--soft:#edf5fc;--line:#d6e0ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f5f9;color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+header{background:#102e50;color:white;padding:36px 24px}header>div,main{max-width:1060px;margin:auto}h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:8px 0 16px}
+header p{max-width:780px;color:#dcecff}main{padding:24px 18px 70px}section{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;margin:0 0 22px}
+h2{color:#07558e;font-size:26px;margin:0 0 16px}h3{font-size:20px;margin:24px 0 8px}a{color:var(--blue)}header a{color:white}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+nav a,.button{display:inline-block;padding:8px 14px;border:1px solid #9bb9d5;border-radius:6px;text-decoration:none}
+nav a:hover,.button:hover{background:#e5f2ff;color:#113e65}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:13px;font-weight:700}
+.note,.rule,.trap{padding:13px 17px;border-radius:5px;margin:16px 0;border-left:5px solid var(--blue);background:var(--soft)}
+.trap{border-color:#b75c00;background:#fff3dc}.rule{border-color:#248244;background:#edf8ef}.muted{color:#52657a;font-size:14px}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+th{background:#eaf2f9}code{font:14px Consolas,monospace;background:#edf1f5;padding:2px 5px;border-radius:3px}
+pre{background:#13263c;color:#e9f4ff;overflow:auto;padding:18px;border-radius:6px}pre code{color:inherit;background:transparent;padding:0;line-height:1.6}
+li{margin:7px 0}details{border:1px solid var(--line);padding:12px 16px;border-radius:6px;margin:10px 0}summary{cursor:pointer;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.grid>div{background:#f5f8fc;padding:16px;border-radius:6px}
+button{font:inherit;cursor:pointer;background:white;color:var(--blue);border:1px solid var(--blue);padding:8px 14px;border-radius:6px}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#111;padding:0}header p,header a{color:#111}nav,button,.no-print{display:none}main{padding:0}section{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:16px 0;break-inside:auto}h2,h3,summary{break-after:avoid}a{color:#111}pre{white-space:pre-wrap;background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow">Learn the decisions, not the answer letters</div>
+<h1>Azure Administrator<br>AZ-104 learning material</h1>
+<p>A practical guide to identity, governance, storage, compute, networking, monitoring and recovery.
+Aligned with the Microsoft study guide's skills measured as of April 17, 2026; checked December 1, 2026.</p>
+<a href="az-quiz.html" class="button">Open your updated quiz</a>
+<nav aria-label="Study sections">
+<a href="#start">How to study</a><a href="#identity">Identity</a><a href="#storage">Storage</a>
+<a href="#compute">Compute</a><a href="#network">Networking</a><a href="#monitor">Monitoring</a>
+<a href="#legacy">Using updated questions</a><a href="#labs">Hands-on labs</a>
+<a href="#recall">Recall cards</a><a href="#plan">14-day plan</a><a href="#sources">Sources</a>
+</nav></div></header>
+<main>
+<section id="start">
+<h2>Start here</h2>
+<p>For every scenario, write down four things: <b>the resource, the required operation, the scope, and the constraint</b>.
+Then eliminate answers that solve a different problem. "Lowest cost" and "least administrative effort" matter only after an option meets every requirement.</p>
+<div class="grid">
+<div><b>1. Learn</b><p>Read one section. Close it and explain the main choices aloud in plain language.</p></div>
+<div><b>2. Apply</b><p>Complete a small lab. Predict what will happen before selecting Save or running a command.</p></div>
+<div><b>3. Retrieve</b><p>Answer 10-20 quiz questions. Record why each wrong choice is wrong, then revisit the concept two days later.</p></div>
+</div>
+<div class="table"><table>
+<tr><th>Exam skill area</th><th>Official weighting</th><th>Know how to decide</th></tr>
+<tr><td>Identities and governance</td><td>20-25%</td><td>Who can do what, at which scope, under which policy?</td></tr>
+<tr><td>Storage</td><td>15-20%</td><td>Which access method, redundancy, tier and recovery feature satisfy the requirement?</td></tr>
+<tr><td>Compute</td><td>20-25%</td><td>Which hosting model, size, availability design and deployment method fit?</td></tr>
+<tr><td>Virtual networking</td><td>15-20%</td><td>Can a packet be named, routed and allowed in both directions?</td></tr>
+<tr><td>Monitoring and maintenance</td><td>10-15%</td><td>Which signal detects the issue, and how is recovery performed?</td></tr>
+</table></div>
+<div class="note"><b>About your imported document:</b> It contains 568 numbered questions, not a supplied answer key.
+The quiz now provides a Microsoft Learn article in every question resolution. Questions that depended on incompatible exhibits or services have complete, labeled current-service training variants. Supported original screenshots remain available. Only independently documented answers are graded; other questions remain ungraded study prompts.
+Existing quiz explanations have not all been re-audited. Do not memorize a claim solely because a quiz displays it.</div>
+<p><b>Exam scores:</b> Microsoft states a passing score of 700. This is a scaled score, not a promise that answering 70% correctly passes.
+Any percentage-to-1000 conversion in a practice quiz is only a learning estimate.</p>
+</section>
+
+<section id="identity">
+<h2>1. Identity and governance</h2>
+<h3>Separate authentication, authorization and governance</h3>
+<p><b>Authentication</b> proves who a user or workload is. <b>Authorization</b> determines what that identity may do.
+<b>Governance</b> constrains and organizes the resources the organization allows.</p>
+<div class="table"><table>
+<tr><th>Requirement</th><th>Choose</th><th>Why the alternatives fail</th></tr>
+<tr><td>Manage users, groups and directory roles</td><td>Microsoft Entra ID</td><td>An Azure resource role does not automatically grant directory administration.</td></tr>
+<tr><td>Read Azure resource configuration</td><td>Reader at the required scope</td><td>Reader does not grant application sign-in or blob data access.</td></tr>
+<tr><td>Create and manage resources without assigning access</td><td>Contributor</td><td>Owner also allows access management, which is broader than required.</td></tr>
+<tr><td>Manage resource access</td><td>Role Based Access Control Administrator, or another role that grants the necessary role-assignment operations</td><td>Contributor alone does not grant role assignments.</td></tr>
+<tr><td>Read blob contents</td><td>Storage Blob Data Reader</td><td>Management-plane Reader is not a blob data permission.</td></tr>
+<tr><td>Enforce allowed regions or required configuration</td><td>Azure Policy</td><td>A role assignment does not enforce a resource's allowed properties.</td></tr>
+<tr><td>Prevent accidental resource deletion</td><td>A CanNotDelete resource lock</td><td>A tag only labels a resource; it does not prevent deletion.</td></tr>
+<tr><td>Attribute spending to departments</td><td>Tags such as Department=Finance</td><td>Moving existing resources is usually unnecessary for classification.</td></tr>
+</table></div>
+<p>Azure role-based access control (RBAC) uses a <b>security principal + role definition + scope</b>.
+Scopes form a hierarchy: management group, subscription, resource group, resource.
+Assignments at a parent are inherited by child scopes. Use the narrowest sufficient role and scope.</p>
+<div class="trap"><b>Two different planes:</b> managing a storage account is not the same as reading its data.
+Also check whether a role can retrieve account keys, since a key can provide a separate data-access path.</div>
+<h3>Policy, locks and tags</h3>
+<ul>
+<li><b>Deny policy:</b> blocks noncompliant create or update operations within its evaluation scope; it does not automatically delete existing resources.</li>
+<li><b>Audit policy:</b> reports noncompliance. <b>Modify</b> and <b>DeployIfNotExists</b> can support remediation; existing resources typically need a remediation task and appropriate identity permissions.</li>
+<li><b>CanNotDelete:</b> permits changes but blocks deletion. <b>ReadOnly:</b> blocks management-plane modification and can also block operations implemented as a POST request.</li>
+<li>Locks apply to the management plane, not every data-plane operation. A storage-account lock is not a universal protection against blob deletion.</li>
+<li>Authorized administrators can remove locks. A lock is not a substitute for limiting who can manage access.</li>
+<li>Tags are key-value metadata. Resources do <b>not</b> inherit resource-group or subscription tags automatically. Do not put secrets in tags.</li>
+<li>A resource group's location stores its metadata; its resources can be in other regions. Moving a virtual machine between resource groups does not move it to a new region.</li>
+<li>A budget evaluates spending and triggers configured notifications or actions; it does not automatically stop virtual machines.</li>
+</ul>
+<h3>Users, groups and secure sign-in</h3>
+<p>Know assigned versus dynamic group membership, guest invitations, license assignment and usage location,
+and self-service password reset (SSPR). Dynamic membership rules require appropriate Microsoft Entra licensing.
+For external collaboration, use the invitation workflow, not merely the normal cloud-user creation workflow.</p>
+<p>Multifactor authentication (MFA) is an authentication requirement. Conditional Access combines assignments,
+conditions and access controls. Grant controls can require authentication strength, device compliance or a
+Microsoft Entra hybrid joined device. Session controls govern what happens during a session.</p>
+<div class="trap">"Microsoft Entra joined" and "Microsoft Entra hybrid joined" are not interchangeable device states.
+The old attachment's generic "Azure AD-joined" wording is not enough to design a modern device policy.
+Test policies in report-only mode and preserve emergency access before enforcement.</div>
+<div class="rule"><b>Think:</b> "Can the user perform this operation?" means authorization.
+"Can this resource have this configuration?" means policy. "How do I label its owner?" means tags.</div>
+<p class="muted">Practice focus: Topic 1, Question 1 (department tags), and identity/governance questions in the main quiz.</p>
+</section>
+
+<section id="storage">
+<h2>2. Storage</h2>
+<h3>Redundancy: start with the failure you must survive</h3>
+<div class="table"><table>
+<tr><th>Option</th><th>Primary protection</th><th>Second region?</th><th>Readable secondary without failover?</th></tr>
+<tr><td>Locally redundant storage (LRS)</td><td>Multiple copies in one datacenter</td><td>No</td><td>No</td></tr>
+<tr><td>Zone-redundant storage (ZRS)</td><td>Synchronous copies across availability zones</td><td>No</td><td>No separate secondary-region endpoint</td></tr>
+<tr><td>Geo-redundant storage (GRS)</td><td>Local redundancy plus asynchronous geo-replication</td><td>Yes</td><td>No</td></tr>
+<tr><td>Read-access geo-redundant storage (RA-GRS)</td><td>Geo-redundancy with secondary reads</td><td>Yes</td><td>Yes, for supported services</td></tr>
+<tr><td>Geo-zone-redundant storage (GZRS)</td><td>Zone redundancy plus asynchronous geo-replication</td><td>Yes</td><td>No</td></tr>
+<tr><td>Read-access geo-zone-redundant storage (RA-GZRS)</td><td>Zone and geo-redundancy with secondary reads</td><td>Yes</td><td>Yes, for supported services</td></tr>
+</table></div>
+<p>Geo-replication is asynchronous: the secondary can lag behind the primary. A readable secondary endpoint is read-only;
+making it writable requires a supported failover. Availability and redundancy support vary by account type, service and region.
+Azure Files does not support a read-access secondary endpoint.</p>
+<div class="trap"><b>Redundancy is not backup.</b> A legitimate deletion can replicate to other copies.
+Use features such as soft delete, versioning and backup for recovery from logical mistakes.</div>
+<h3>Access: authorization and network reachability must both work</h3>
+<p>Prefer Microsoft Entra-based data permissions and managed identities where supported.
+A shared access signature (SAS) grants limited delegated access: inspect its service, resource, permissions,
+start and expiry times, transport restriction and client-address restriction.</p>
+<ul>
+<li><b>User delegation signature:</b> secured with Microsoft Entra credentials for supported Blob Storage scenarios.</li>
+<li><b>Service signature:</b> secured with an account key; can reference a stored access policy on a supported resource.</li>
+<li><b>Account signature:</b> can cover multiple services and resource types; it cannot use a stored access policy.</li>
+<li>A stored access policy can centralize expiry and permissions and support revocation for associated service signatures.</li>
+<li>Rotating an account key affects signatures signed with that key and clients using it. Plan rotation carefully.</li>
+<li>A private endpoint provides private network connectivity, not automatic data authorization. Storage firewalls do not grant identity permissions.</li>
+</ul>
+<h3>Blob tiers and recovery</h3>
+<div class="table"><table>
+<tr><th>Access pattern</th><th>Candidate tier</th><th>Tradeoff</th></tr>
+<tr><td>Frequent reads and writes</td><td>Hot</td><td>Higher storage cost, lower access charges</td></tr>
+<tr><td>Infrequent reads; immediate retrieval</td><td>Cool or Cold</td><td>Lower storage cost, higher access charges; consider minimum-retention charges</td></tr>
+<tr><td>Rare reads; delayed retrieval acceptable</td><td>Archive</td><td>Offline; rehydration is required and is not instant</td></tr>
+</table></div>
+<p>For standard general-purpose v2 accounts, typical minimum durations before early-deletion charges are 30 days for Cool,
+90 days for Cold and 180 days for Archive. These are billing rules, not rules that prevent deletion.
+Check the account and service's current tier support. The Archive tier is not supported with zone-redundant or
+geo-zone-redundant storage configurations.</p>
+<p>Use lifecycle management for rule-driven tiering and deletion; blob versioning to retain previous versions;
+soft delete to recover supported deletions within retention; and immutability when deletion or modification must be prevented
+for a configured retention period. These features solve different problems.</p>
+<h3>Files and transfer tools</h3>
+<p>Azure Files provides managed file shares. Azure File Sync caches and synchronizes Windows Server data with an Azure file share.
+It is not the same as point-in-time backup. For identity-based share access, remember both share-level authorization
+and filesystem permissions. AzCopy is useful for scripted data transfers; Azure Storage Explorer provides a graphical interface.</p>
+<div class="rule"><b>Decision order:</b> service and protocol, identity permissions, network path,
+redundancy, access pattern, then recovery requirements and cost.</div>
+<p class="muted">Practice focus: imported Topic 1, Question 12. Its "Read-only" label intends the modern "read-access" redundancy option.</p>
+</section>
+
+<section id="compute">
+<h2>3. Compute and deployments</h2>
+<h3>Choose the appropriate hosting model</h3>
+<div class="table"><table>
+<tr><th>Need</th><th>Candidate</th><th>What you still manage</th></tr>
+<tr><td>Full operating-system control</td><td>Azure Virtual Machines</td><td>Guest updates, applications, disks and availability design</td></tr>
+<tr><td>A scalable group of machines</td><td>Azure Virtual Machine Scale Sets</td><td>Image, orchestration, upgrade and scaling settings</td></tr>
+<tr><td>Managed web hosting</td><td>Azure App Service</td><td>App configuration, plan capacity, networking and deployment</td></tr>
+<tr><td>Run a container group without managing servers</td><td>Azure Container Instances</td><td>Container configuration, resource requests and lifecycle</td></tr>
+<tr><td>Managed container applications with revisions and scaling</td><td>Azure Container Apps</td><td>Ingress, revisions, secrets and scale rules</td></tr>
+<tr><td>Store private container images</td><td>Azure Container Registry</td><td>Repository access and image lifecycle; it does not run the app itself</td></tr>
+</table></div>
+<h3>Virtual machine lifecycle and availability</h3>
+<p>A virtual machine (VM) that is shut down only inside its operating system may still have allocated compute and incur compute charges.
+Deallocation releases compute allocation, but disks, snapshots and other retained resources can still cost money.
+Never equate "stopped" with "everything is free."</p>
+<ul>
+<li><b>Scale up:</b> use a larger size. <b>Scale out:</b> add instances. Verify quota, size availability, disk limits and application support.</li>
+<li><b>Availability set:</b> distributes machines across fault and update domains. It supports up to 20 update domains; supported fault-domain count varies by region.</li>
+<li><b>Availability zones:</b> separate datacenter failure domains within a region. Deploy multiple instances across zones; choosing a zone does not automatically create extra machines.</li>
+<li><b>Fault domain:</b> shared physical failure boundary. <b>Update domain:</b> group that can be restarted together during planned maintenance.</li>
+<li><b>Data disk:</b> can be detached and reattached without deleting it. Quiesce application writes and safely unmount or offline it before detaching.</li>
+<li><b>Region move:</b> use a supported cross-region migration workflow. A resource-group move does not change location.</li>
+<li><b>Encryption at host:</b> protects data on the host as supported, including temporary disks and caches; distinguish it from guest-based disk encryption and storage-side encryption.</li>
+</ul>
+<h3>Templates, Bicep and images</h3>
+<p>Azure Resource Manager (ARM) templates describe resources declaratively in JavaScript Object Notation (JSON).
+Bicep is a declarative language that compiles to the same deployment model.
+Understand parameters, variables, resources, dependencies, outputs, loops and deployment scope.</p>
+<p>For a resource-group deployment, inspect <b>Resource group &gt; Deployments &gt; deployment</b>.
+Deployment history is different from exporting a template reconstructed from current resources.
+Use secure parameters and Azure Key Vault references appropriately; do not put secrets in source code or outputs.</p>
+<p>A virtual hard disk (VHD) upload is one step in an image workflow.
+<code>Add-AzVhd</code> uploads a disk; publishing a managed image or Azure Compute Gallery image version makes an image available for repeated deployments.
+Know the difference between a generalized reusable image and a specialized disk retaining machine-specific state.</p>
+<h3>App Service decisions</h3>
+<ul>
+<li>The App Service plan sets the compute capacity, operating system, region and available features. Apps in the plan share its resources.</li>
+<li>Changing pricing tier is scale up; changing instance count is scale out. Feature support depends on the selected tier.</li>
+<li>Deployment slots support staged deployment and swaps on supported tiers. A slot is not a separate independent hosting plan.</li>
+<li>Virtual network integration supports outbound access from the app. A private endpoint supports private inbound access to the app.</li>
+<li>A custom name needs the proper Domain Name System (DNS) records and domain verification. Transport Layer Security (TLS) certificate configuration is a separate step.</li>
+</ul>
+<div class="trap">Do not answer from a feature name alone. Check plan tier, operating system, region and
+whether the traffic direction is inbound or outbound.</div>
+<p class="muted">Practice focus: imported Topic 1, Questions 14, 17, 19 and 22.</p>
+</section>
+
+<section id="network">
+<h2>4. Virtual networking</h2>
+<h3>Trace a packet in this order</h3>
+<p><b>Name resolution &rarr; destination address &rarr; route &rarr; security rules &rarr; service listener &rarr; return path.</b>
+A correct firewall rule cannot fix a wrong destination address. A correct route cannot fix an application that is not listening.</p>
+<h3>Addressing and connectivity</h3>
+<p>A virtual network (VNet) contains subnets. Azure reserves five Internet Protocol (IP) addresses in a normal
+IPv4 subnet: the first four and the last. Usable addresses are therefore <code>2^(32-prefix) - 5</code>.
+For a /27, that is 32 - 5 = 27. Service-specific subnet requirements can be larger than the platform minimum.</p>
+<div class="table"><table>
+<tr><th>Prefix</th><th>Total addresses</th><th>Usable addresses</th></tr>
+<tr><td>/24</td><td>256</td><td>251</td></tr><tr><td>/26</td><td>64</td><td>59</td></tr>
+<tr><td>/27</td><td>32</td><td>27</td></tr><tr><td>/28</td><td>16</td><td>11</td></tr>
+<tr><td>/29</td><td>8</td><td>3</td></tr>
+</table></div>
+<ul>
+<li>Peered virtual networks need nonoverlapping address spaces. Peering is not transitive: A-to-B and B-to-C do not automatically provide A-to-C connectivity.</li>
+<li>A virtual private network (VPN) provides an encrypted tunnel over a public network. ExpressRoute provides a private provider connection, but private does not automatically mean end-to-end encrypted.</li>
+<li>User-defined routes (UDRs) change a subnet's next-hop decisions. Longest matching prefix is considered first; for the same prefix, route-source precedence matters.</li>
+<li>Check effective routes on the network interface rather than assuming a route table is the entire routing picture.</li>
+<li>Plan explicit outbound connectivity for new private-subnet deployments, using a supported method such as a Network Address Translation (NAT) gateway, firewall or appropriate load-balancer outbound configuration.</li>
+</ul>
+<h3>Security groups</h3>
+<p>A network security group (NSG) filters traffic by addresses, ports, protocol and direction.
+Custom priorities range from 100 to 4096; lower numbers are evaluated first and the first matching rule wins.</p>
+<ul>
+<li>For inbound traffic to a machine, the subnet's group is evaluated before the network interface's group. Both must allow the traffic.</li>
+<li>For outbound traffic, the network interface's group is evaluated before the subnet's group.</li>
+<li>Rules are stateful: replies for an allowed flow do not need a matching explicit allow rule in the other direction.</li>
+<li>Default inbound rules allow virtual-network traffic and load-balancer probes, then deny other inbound traffic. A public address alone does not open a port.</li>
+<li>An application security group (ASG) groups network interfaces so rules can reference application tiers instead of hard-coded machine addresses.</li>
+</ul>
+<h3>Endpoints, names and load balancing</h3>
+<div class="table"><table>
+<tr><th>Problem</th><th>Feature</th><th>Key distinction</th></tr>
+<tr><td>Private address for a managed service</td><td>Private endpoint</td><td>Requires correct private name resolution and service authorization.</td></tr>
+<tr><td>Allow a subnet to reach a service's public endpoint under service network rules</td><td>Service endpoint</td><td>Does not put a private endpoint address in your subnet.</td></tr>
+<tr><td>Public or private name records</td><td>Azure Domain Name System (DNS)</td><td>Private zones need appropriate virtual-network links or forwarding paths.</td></tr>
+<tr><td>Distribute transport-layer traffic</td><td>Azure Load Balancer</td><td>Check frontend, backend pool, health probe, rule and security rules.</td></tr>
+<tr><td>Private administrative connection to machines</td><td>Azure Bastion</td><td>Deployment and subnet requirements depend on the selected offering.</td></tr>
+</table></div>
+<p>For load-balancer troubleshooting, ask: Is the backend healthy? Is the application listening on the probe and traffic ports?
+Are probe sources allowed? Does the load-balancing rule map the correct frontend and backend ports?
+Are the resource type, region and backend-pool configuration compatible?</p>
+<div class="rule"><b>Troubleshooting tools:</b> effective security rules for aggregate filtering;
+effective routes for routing; Network Watcher IP flow verify for a specific traffic decision;
+Connection troubleshoot or Connection monitor for reachability analysis.</div>
+</section>
+
+<section id="monitor">
+<h2>5. Monitoring, backup and recovery</h2>
+<h3>Choose the signal before choosing the alert</h3>
+<div class="table"><table>
+<tr><th>Question</th><th>Best starting point</th></tr>
+<tr><td>Is processor use high?</td><td>Platform metrics and a metric alert</td></tr>
+<tr><td>Who changed or deallocated a resource?</td><td>Activity log and an activity-log alert</td></tr>
+<tr><td>Which application or guest events occurred?</td><td>Appropriately collected logs in a Log Analytics workspace</td></tr>
+<tr><td>Is Azure experiencing a service incident?</td><td>Service Health</td></tr>
+<tr><td>Is this particular resource available?</td><td>Resource Health</td></tr>
+<tr><td>How do I reduce cost or improve configuration?</td><td>Azure Advisor recommendations</td></tr>
+</table></div>
+<p>The Azure Monitor Agent (AMA) collects guest data according to a data collection rule (DCR).
+Diagnostic settings route supported platform resource logs and metrics to destinations such as a Log Analytics workspace.
+They are not a substitute for guest-agent collection.</p>
+<p>An <b>alert rule</b> defines a condition. An <b>action group</b> defines notifications or automation.
+An <b>alert processing rule</b> can suppress actions during maintenance while alerts continue to be recorded.
+Disabling the alert rule is not equivalent.</p>
+<h3>Read a basic log query</h3>
+<p>Kusto Query Language (KQL) pipelines filter rows, aggregate values and select output columns.
+This example applies only if the expected counters are being collected into the <code>Perf</code> table:</p>
+<pre><code>Perf
+| where TimeGenerated &gt; ago(1h)
+| where ObjectName == "Processor"
+| where CounterName == "% Processor Time"
+| where InstanceName == "_Total"
+| summarize AvgProcessor = avg(CounterValue)
+    by Computer, bin(TimeGenerated, 5m)
+| order by TimeGenerated asc</code></pre>
+<p><code>where</code> filters rows. <code>summarize</code> aggregates.
+<code>bin()</code> groups timestamps into intervals. Table and column names depend on the collection configuration.</p>
+<h3>Backup is different from disaster recovery</h3>
+<p><b>Backup</b> provides recoverable points in time. <b>Disaster recovery</b> restores service after a larger outage,
+often through replication and failover. Neither is proven until recovery is tested.</p>
+<ul>
+<li>Recovery Services vaults support workloads such as Azure virtual machines and Azure Files. Backup vaults support a different set, including Azure Disk Backup and other supported modern workloads. Choose by workload, not by the vault's name alone.</li>
+<li>Check region, subscription, policy support, redundancy and retention constraints for the selected protection workflow.</li>
+<li>Set vault storage redundancy before protection when required by the vault and workload; do not assume it can be changed afterward.</li>
+<li>A Microsoft Azure Recovery Services (MARS) agent can back up Windows files, folders and system state directly to a Recovery Services vault. It is not a whole-machine Azure virtual-machine backup agent.</li>
+<li>Azure Site Recovery replicates supported workloads for failover. A test failover to an isolated network validates recovery without disrupting production; clean up the test afterward.</li>
+<li>A recovery point objective (RPO) describes acceptable data loss in time. A recovery time objective (RTO) describes acceptable restoration time.</li>
+</ul>
+<div class="trap">A successful backup job does not prove that the application can be restored.
+Practice a restore, check application consistency, and verify that the recovered service works.</div>
+</section>
+
+<section id="legacy">
+<h2>6. Using the updated question library</h2>
+<ul><li>All 568 question identifiers are retained so you can find the original topic and number.</li>
+<li>Updated training variants provide a complete current-service scenario; their exhibits may be rewritten as accessible tables rather than reproduced portal screenshots.</li>
+<li>Every scored explanation and every imported study resolution includes a related Microsoft Learn article. Open it after checking or reviewing your answer.</li>
+<li>Questions without a verified answer key are explicitly ungraded. A reading link does not assert which source option is correct.</li>
+<li>Original notes are retained. Earlier choices and review status are not applied to rewritten scenarios; saved scores and unfinished sessions from the earlier content version are kept separately.</li>
+<li>Current supported service tiers remain valid even if they have names such as Basic. Evaluate the actual service and feature requirements, not the tier name alone.</li></ul>
+<p>Always check the linked article for the stated workload, scope, region, licensing and prerequisites before treating an answer as a production recommendation.</p>
+</section>
+
+<section id="labs">
+<h2>7. Five small hands-on labs</h2>
+<div class="trap"><b>Cost and safety:</b> These are instructions only; no Azure resources have been created.
+Use a training subscription, no production data, and an isolated resource group. Check prices and permissions first.
+Budgets are not spending caps. Deallocation does not delete paid disks or networking resources.
+Delete only the resources you intentionally created when finished.</div>
+<h3>Lab 1 - Prove access scope</h3>
+<p>Create an isolated resource group and a small storage account. Add a Department tag.
+Assign Reader to an approved test identity at the resource-group scope and inspect its effective access.
+Predict whether it can view configuration, change tags or read private blob data, then test each separately.
+Remove the test assignment afterward.</p>
+<p><b>Success:</b> You can explain management-plane access, data-plane access and scope inheritance without relying on the portal's role name alone.</p>
+<h3>Lab 2 - Recover a blob</h3>
+<p>In a training storage account, configure blob soft delete and versioning where supported.
+Upload a tiny text file, replace its contents, and inspect its previous version.
+Delete and recover a test blob within retention.
+Generate a short-lived, read-only shared access signature (SAS), and confirm that it cannot write.
+Keep tokens out of screenshots and notes.</p>
+<p><b>Success:</b> You can distinguish a previous version, a soft-deleted item, replication and backup.
+Understand that retained versions and deleted data can still incur storage charges.</p>
+<h3>Lab 3 - Read a deployment</h3>
+<p>Use the Azure command-line interface (CLI) to inspect existing lab resources and deployment history.
+These example commands read configuration; replace the sample names and run them only in your own training subscription.</p>
+<pre><code>az account show --query "{name:name,id:id}" --output table
+az group show --name rg-az104-lab
+az deployment group list --resource-group rg-az104-lab --output table
+az deployment group show --resource-group rg-az104-lab --name exampleDeployment</code></pre>
+<p>Then inspect a small Bicep file before deploying it. Identify its scope, parameters, resource name and location.
+Preview deployment changes with the appropriate what-if operation before approval.</p>
+<p><b>Success:</b> You can explain what is deployed versus what is merely a parameter, and locate deployment history without exporting a different template.</p>
+<h3>Lab 4 - Explain a blocked connection</h3>
+<p>Design two subnets in a virtual network, then calculate their usable IPv4 addresses.
+For an approved disposable virtual machine (VM), inspect effective routes and the effective rules of its network security groups (NSGs).
+Predict the result of a flow before using Network Watcher to test it.
+Do not open remote-management ports to the whole internet just to make the lab work.</p>
+<p><b>Success:</b> Your explanation identifies the matching route and rule, rather than saying only "the firewall blocks it."</p>
+<h3>Lab 5 - Detect and recover</h3>
+<p>Inspect a training resource's platform metrics and activity log. Create a low-noise alert only after checking its costs and action recipients.
+If you have a protected training workload, perform a supported test restore and verify a known file.
+If you cannot safely run a restore, document the workflow but do not record it as a completed practical test.</p>
+<p><b>Success:</b> You can name the signal, alert condition, notification action, recovery point and restored object.</p>
+</section>
+
+<section id="recall">
+<h2>8. Active-recall cards</h2>
+<p>Answer aloud before expanding. These are original learning prompts, not claims about live exam questions.</p>
+<details><summary>1. A department needs cost classification, but resources must stay in their resource groups. What fits?</summary><p>Apply a consistent Department tag. Use policy if tags must be enforced or propagated. Tags do not inherit automatically.</p></details>
+<details><summary>2. A user can view a storage account but cannot download a private blob. What should you check?</summary><p>The data-plane authorization and the network path. Reader on the account is not Storage Blob Data Reader, and a private endpoint still needs correct identity permissions and name resolution.</p></details>
+<details><summary>3. Does a CanNotDelete lock stop configuration changes?</summary><p>No. It prevents management-plane deletion. A ReadOnly lock is more restrictive, but neither is a universal data-plane protection.</p></details>
+<details><summary>4. What is wrong with using a budget as an automatic spending cap?</summary><p>A budget evaluates cost and triggers configured notifications or actions. It does not automatically shut down resources by itself.</p></details>
+<details><summary>5. Which storage design combines region replication with reads from a secondary endpoint?</summary><p>Read-access geo-redundant storage or read-access geo-zone-redundant storage for supported services. The secondary may lag and is read-only before failover.</p></details>
+<details><summary>6. Why is Archive unsuitable when a blob must be read immediately?</summary><p>Archived blobs are offline and require rehydration before normal reads. Use an appropriate online tier if immediate access is required.</p></details>
+<details><summary>7. Can a data disk be moved without deleting its source machine?</summary><p>Yes. Safely stop disk use, detach the data disk and attach it to the target, subject to disk compatibility. Detaching preserves the disk and its charges.</p></details>
+<details><summary>8. What is the difference between a fault domain and an update domain?</summary><p>A fault domain represents shared physical failure risk. An update domain groups machines that can be restarted together for planned maintenance.</p></details>
+<details><summary>9. Does moving a machine into a resource group located in another region relocate the machine?</summary><p>No. The resource group's metadata location does not change the machine's region. Use a supported region-move workflow.</p></details>
+<details><summary>10. A subnet allows a port, but the machine's network interface denies it. Is it reachable?</summary><p>No. Both associated security groups must permit the flow. Priorities are evaluated within each group, not as one merged first-match list across both.</p></details>
+<details><summary>11. How many usable IPv4 addresses are in a normal /27 subnet?</summary><p>32 total minus five reserved equals 27 usable addresses.</p></details>
+<details><summary>12. A peers with B and B peers with C. Does A automatically reach C?</summary><p>No. Virtual network peering is not transitive. An additional supported connectivity design is needed.</p></details>
+<details><summary>13. Which log answers "who deallocated the machine"?</summary><p>The activity log, because deallocation is a management operation. Low processor usage is not proof of deallocation.</p></details>
+<details><summary>14. Alerts must still fire during maintenance, but emails should stop. Which feature fits?</summary><p>An alert processing rule that suppresses actions for the intended schedule and scope.</p></details>
+<details><summary>15. How do you validate disaster recovery without switching production?</summary><p>Use a supported test failover into an isolated network, validate the application, and clean up the test. A replication-success status alone is not a completed recovery exercise.</p></details>
+</section>
+
+<section id="plan">
+<h2>9. A realistic 14-day study plan</h2>
+<p>Allow roughly 60-90 minutes a day: 25 minutes learning, 25 minutes practice or a lab, and 15 minutes explaining mistakes.
+Adjust time based on your own recent results, not a fixed assumption about your weak areas.</p>
+<div class="table"><table>
+<tr><th>Day</th><th>Focus</th><th>Evidence you understood it</th></tr>
+<tr><td>1</td><td>Baseline: 20 mixed scored questions; read the objectives</td><td>A list of concepts to revisit, with reasons rather than answer letters</td></tr>
+<tr><td>2</td><td>Users, groups, licenses and secure sign-in</td><td>Explain directory roles versus Azure resource roles</td></tr>
+<tr><td>3</td><td>Governance, scope and Lab 1</td><td>Predict access and tagging behavior correctly</td></tr>
+<tr><td>4</td><td>Storage access and network restrictions</td><td>Explain why an authorized user might still be blocked</td></tr>
+<tr><td>5</td><td>Redundancy, tiers and Lab 2</td><td>Choose a design from stated recovery and retrieval requirements</td></tr>
+<tr><td>6</td><td>Compute lifecycle, disks and availability</td><td>Explain allocation, billing and failure domains</td></tr>
+<tr><td>7</td><td>Templates, Bicep and Lab 3</td><td>Read a deployment and identify its scope and parameters</td></tr>
+<tr><td>8</td><td>App Service and containers</td><td>Choose hosting and distinguish inbound from outbound connectivity</td></tr>
+<tr><td>9</td><td>Subnets, peering and routes</td><td>Calculate addresses and trace the selected next hop</td></tr>
+<tr><td>10</td><td>Network filtering, names, load balancing and Lab 4</td><td>Explain a blocked flow step by step</td></tr>
+<tr><td>11</td><td>Metrics, logs, alerts and basic queries</td><td>Choose the correct signal and action</td></tr>
+<tr><td>12</td><td>Backup, disaster recovery and Lab 5</td><td>Explain and, where safe, demonstrate a restore</td></tr>
+<tr><td>13</td><td>A timed mixed session and the official practice assessment</td><td>Identify whether mistakes came from knowledge, reading or missing assumptions</td></tr>
+<tr><td>14</td><td>Retest weak concepts and revisit recall cards</td><td>Explain unfamiliar variants without relying on remembered wording</td></tr>
+</table></div>
+<div class="rule"><b>Your mistake log:</b> "I chose ___ because ___. The requirement I missed was ___.
+The correct principle is ___. I verified it using ___." Revisit it after two days and again after a week.</div>
+</section>
+
+<section id="sources">
+<h2>10. Official sources and next reading</h2>
+<p>The exam objectives and selected rules used for the documented imported answers were checked against Microsoft Learn on December 1, 2026.
+This is a focused learning guide, not a complete audit of every service limit or of the older question bank.
+Confirm current regional availability, feature support and pricing before deploying.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">Official AZ-104 study guide, objectives and study resources</a></li>
+<li><a href="https://aka.ms/AZ104-PA">Current Azure Administrator practice assessment on AI Skills Navigator</a> (sign-in may be required)</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources">Resource tags and inheritance</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant">Conditional Access grant controls</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy">Storage redundancy and read-access support</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/detach-disk">Safe data-disk detachment</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview">Availability sets, fault domains and update domains</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/az.compute/add-azvhd">Add-AzVhd command reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-history">Resource Manager deployment history</a></li>
+</ul>
+<p><b>Further documentation:</b>
+<a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/overview">Resource access</a> |
+<a href="https://learn.microsoft.com/en-us/azure/governance/policy/overview">Azure Policy</a> |
+<a href="https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview">Blob tiers</a> |
+<a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview">Network security rules</a> |
+<a href="https://learn.microsoft.com/en-us/azure/azure-monitor/overview">Azure Monitor</a> |
+<a href="https://learn.microsoft.com/en-us/azure/backup/backup-overview">Azure Backup</a>.</p>
+<div class="no-print"><button onclick="window.print()">Print / save learning material as PDF</button>
+<a class="button" href="az-quiz.html">Return to quiz</a></div>
+<p class="muted">The guide and quiz run locally without a service account. Documentation links require internet access.
+Study notes remain in browser storage unless you export them.</p>
+</section>
+</main>
+</body>
+</html>
