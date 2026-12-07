@@ -9,7 +9,7 @@ Unofficial, browser-based practice for the Microsoft Azure Administrator (AZ-104
 | File | Purpose |
 |---|---|
 | `index.html` | Landing page linking to the quiz and the study guide. |
-| `az-quiz.html` | Practice quiz with 423 scored questions, plus a library of 568 imported questions (169 with documented answers; 164 scenarios rewritten for current services). Every answer resolution links to Microsoft Learn. |
+| `az-quiz.html` | Practice quiz with 822 graded questions in one pool across the five exam domains. Every answer explanation links to Microsoft Learn. |
 | `azure-learning-material.html` | Study guide that links back to the quiz. |
 
 Every page is a standalone static HyperText Markup Language (HTML) file with embedded scripts and images. No build step, server, or account is needed.
@@ -19,13 +19,16 @@ Every page is a standalone static HyperText Markup Language (HTML) file with emb
 - **Online:** open the GitHub Pages link above and share it with anyone.
 - **Offline:** download or clone the repository and open `index.html` (or `az-quiz.html`) in a modern browser.
 
-The quiz is a single large page of about 27 MB, so the first load may take a moment.
+The quiz is a single large page, so the first load may take a moment.
 
-Questions whose answers could not be verified are intentionally **ungraded**. They appear for study but do not count toward the score.
+- **Practice session:** pick domains, a question set and a length. Exam mode hides feedback until the end and adds a timer.
+- **Browse all questions:** step through the whole pool, check answers, search by text or ID (for example `T1-Q12`), and keep notes.
+- **Grading:** every question is graded. Results are shown as a score out of 1000, and 700 is the passing score, as in the real exam.
+- **Screenshots:** some questions include screenshots or exhibits. These can be outdated if the Azure portal or a service changed recently, so always check the current Microsoft Learn documentation.
 
 ## Your progress stays on your device
 
-Quiz progress, history, zoom level, and notes are stored in your browser's local storage. Nothing is sent to a server. As a result:
+Quiz progress, score history, zoom level, and notes are stored in your browser's local storage. Nothing is sent to a server. As a result:
 
 - Progress is per browser and per device and does not sync.
 - Clearing site data, or using a private window, removes it.

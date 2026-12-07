@@ -33,7 +33,7 @@ Aligned with the Microsoft study guide's skills measured as of April 17, 2026; c
 <nav aria-label="Study sections">
 <a href="#start">How to study</a><a href="#identity">Identity</a><a href="#storage">Storage</a>
 <a href="#compute">Compute</a><a href="#network">Networking</a><a href="#monitor">Monitoring</a>
-<a href="#legacy">Using updated questions</a><a href="#labs">Hands-on labs</a>
+<a href="#legacy">Using the question bank</a><a href="#labs">Hands-on labs</a>
 <a href="#recall">Recall cards</a><a href="#plan">14-day plan</a><a href="#sources">Sources</a>
 </nav></div></header>
 <main>
@@ -54,11 +54,10 @@ Then eliminate answers that solve a different problem. "Lowest cost" and "least 
 <tr><td>Virtual networking</td><td>15-20%</td><td>Can a packet be named, routed and allowed in both directions?</td></tr>
 <tr><td>Monitoring and maintenance</td><td>10-15%</td><td>Which signal detects the issue, and how is recovery performed?</td></tr>
 </table></div>
-<div class="note"><b>About your imported document:</b> It contains 568 numbered questions, not a supplied answer key.
-The quiz now provides a Microsoft Learn article in every question resolution. Questions that depended on incompatible exhibits or services have complete, labeled current-service training variants. Supported original screenshots remain available. Only independently documented answers are graded; other questions remain ungraded study prompts.
-Existing quiz explanations have not all been re-audited. Do not memorize a claim solely because a quiz displays it.</div>
-<p><b>Exam scores:</b> Microsoft states a passing score of 700. This is a scaled score, not a promise that answering 70% correctly passes.
-Any percentage-to-1000 conversion in a practice quiz is only a learning estimate.</p>
+<div class="note"><b>About the quiz:</b> Every question in the quiz is graded and has links to the related Microsoft Learn articles in its answer explanation.
+Some questions include screenshots or exhibits. Azure changes often, so a screenshot can look different if the Azure portal or a service was updated recently.
+Always check the current Microsoft Learn documentation, and do not memorize a claim solely because a quiz displays it.</div>
+<p><b>Exam scores:</b> Microsoft states a passing score of 700 out of 1000. The quiz reports your result on the same scale, with 700 as the passing score.</p>
 </section>
 
 <section id="identity">
@@ -157,7 +156,7 @@ It is not the same as point-in-time backup. For identity-based share access, rem
 and filesystem permissions. AzCopy is useful for scripted data transfers; Azure Storage Explorer provides a graphical interface.</p>
 <div class="rule"><b>Decision order:</b> service and protocol, identity permissions, network path,
 redundancy, access pattern, then recovery requirements and cost.</div>
-<p class="muted">Practice focus: imported Topic 1, Question 12. Its "Read-only" label intends the modern "read-access" redundancy option.</p>
+<p class="muted">Practice focus: question T1-Q12. Its "Read-only" label intends the modern "read-access" redundancy option.</p>
 </section>
 
 <section id="compute">
@@ -205,7 +204,7 @@ Know the difference between a generalized reusable image and a specialized disk 
 </ul>
 <div class="trap">Do not answer from a feature name alone. Check plan tier, operating system, region and
 whether the traffic direction is inbound or outbound.</div>
-<p class="muted">Practice focus: imported Topic 1, Questions 14, 17, 19 and 22.</p>
+<p class="muted">Practice focus: questions T1-Q14, T1-Q17, T1-Q19 and T1-Q22.</p>
 </section>
 
 <section id="network">
@@ -304,12 +303,12 @@ Practice a restore, check application consistency, and verify that the recovered
 </section>
 
 <section id="legacy">
-<h2>6. Using the updated question library</h2>
-<ul><li>All 568 question identifiers are retained so you can find the original topic and number.</li>
-<li>Updated training variants provide a complete current-service scenario; their exhibits may be rewritten as accessible tables rather than reproduced portal screenshots.</li>
-<li>Every scored explanation and every imported study resolution includes a related Microsoft Learn article. Open it after checking or reviewing your answer.</li>
-<li>Questions without a verified answer key are explicitly ungraded. A reading link does not assert which source option is correct.</li>
-<li>Original notes are retained. Earlier choices and review status are not applied to rewritten scenarios; saved scores and unfinished sessions from the earlier content version are kept separately.</li>
+<h2>6. Using the question bank</h2>
+<ul><li>All questions are in one pool. Every question is graded and counts toward your score.</li>
+<li>Use <b>Browse all questions</b> in the quiz to step through the pool, check answers and keep notes. Search by text or by a question ID such as T1-Q12.</li>
+<li>Every answer explanation includes related Microsoft Learn articles. Open them after checking your answer.</li>
+<li>Screenshots and exhibits can be outdated if the Azure portal or a service changed recently. Always check the current Microsoft Learn documentation.</li>
+<li>Your notes are kept in this browser. Unfinished sessions and score history from earlier versions of the quiz are not applied to the updated questions.</li>
 <li>Current supported service tiers remain valid even if they have names such as Basic. Evaluate the actual service and feature requirements, not the tier name alone.</li></ul>
 <p>Always check the linked article for the stated workload, scope, region, licensing and prerequisites before treating an answer as a production recommendation.</p>
 </section>
@@ -383,7 +382,7 @@ If you cannot safely run a restore, document the workflow but do not record it a
 Adjust time based on your own recent results, not a fixed assumption about your weak areas.</p>
 <div class="table"><table>
 <tr><th>Day</th><th>Focus</th><th>Evidence you understood it</th></tr>
-<tr><td>1</td><td>Baseline: 20 mixed scored questions; read the objectives</td><td>A list of concepts to revisit, with reasons rather than answer letters</td></tr>
+<tr><td>1</td><td>Baseline: 20 mixed questions; read the objectives</td><td>A list of concepts to revisit, with reasons rather than answer letters</td></tr>
 <tr><td>2</td><td>Users, groups, licenses and secure sign-in</td><td>Explain directory roles versus Azure resource roles</td></tr>
 <tr><td>3</td><td>Governance, scope and Lab 1</td><td>Predict access and tagging behavior correctly</td></tr>
 <tr><td>4</td><td>Storage access and network restrictions</td><td>Explain why an authorized user might still be blocked</td></tr>
@@ -404,8 +403,8 @@ The correct principle is ___. I verified it using ___." Revisit it after two day
 
 <section id="sources">
 <h2>10. Official sources and next reading</h2>
-<p>The exam objectives and selected rules used for the documented imported answers were checked against Microsoft Learn on December 1, 2026.
-This is a focused learning guide, not a complete audit of every service limit or of the older question bank.
+<p>The exam objectives and the quiz answers were checked against Microsoft Learn in December 2026.
+This is a focused learning guide, not a complete audit of every service limit.
 Confirm current regional availability, feature support and pricing before deploying.</p>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">Official AZ-104 study guide, objectives and study resources</a></li>
