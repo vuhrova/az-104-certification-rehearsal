@@ -217,10 +217,6 @@ const importedBank = (() => {
       <div class="note">Every question includes links to the related Microsoft Learn articles in its answer explanation.
       Some questions include screenshots or exhibits. Azure changes often, so a screenshot can look different if the Azure portal or a service was updated recently.
       Always check the current Microsoft Learn documentation.</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px">
-        <label style="flex:1;min-width:200px">Find a question (text or ID, for example T1-Q12)<br>
-          <input id="bsearch" type="search" style="width:100%;padding:8px;font:inherit" placeholder="For example: storage, conditional access, T1-Q12"></label>
-      </div>
       <div class="btns"><button class="p" onclick="browse()">Browse all ${Q.length} questions</button>
       <button class="s" onclick="importedBank.exportNotes()">Export my notes</button>
       <a class="s" href="azure-learning-material.html" target="_blank" rel="noopener">Open Azure learning material</a></div>
@@ -228,14 +224,7 @@ const importedBank = (() => {
     </section>`;
   }
 
-  function matches(q, query) {
-    if (!query) return true;
-    if (/^t\d+-q\d+$/.test(query)) return label(q).toLowerCase() === query;
-    const text = `${label(q)} ${q.uid} ${q.q} ${q.q2 || ''} ${(q.tb || []).flat().join(' ')} ${(q.o || []).join(' ')} ${(q.s || []).map(s => s.x).join(' ')}`;
-    return text.replace(/<[^>]+>/g, ' ').toLowerCase().includes(query);
-  }
-
-  return { home, figures, toggleImage, notesHtml, saveNote, exportNotes, label, matches };
+  return { home, figures, toggleImage, notesHtml, saveNote, exportNotes, label };
 })();
 
 
@@ -286,14 +275,11 @@ function setup(){
   <div class="btns"><button class="p" onclick="start()">Start ▶</button></div>
   <p class="hint">Questions are picked like the real exam: weighted by domain (Identity 20–25%, Storage 15–20%, Compute 20–25%, Networking 15–20%, Monitoring 10–15%), with "Does this meet the goal?" series, scenario tables, hot areas and a case study (25+ questions). Timer: 2 minutes per question (50 questions = 100 min).</p></div>`;
   app.insertAdjacentHTML('afterbegin', importedBank.home());
-  document.getElementById('bsearch').addEventListener('keydown',e=>{if(e.key==='Enter')browse()});
 }
 function browse(){
   const ds=[...document.querySelectorAll('.dm:checked')].map(c=>c.value);
   if(!ds.length)return alert('Select at least one domain');
-  const query=(document.getElementById('bsearch')?.value||'').trim().toLowerCase();
-  const l=Q.filter(q=>ds.includes(q.d)&&importedBank.matches(q,query));
-  if(!l.length)return alert('No questions match. Change the search or the selected domains.');
+  const l=Q.filter(q=>ds.includes(q.d));
   S={list:prep(l,false),i:0,res:{},browse:true,exam:false};show();
 }
 function prev(){if(S.browse&&S.i>0){S.i--;show();}}
