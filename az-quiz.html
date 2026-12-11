@@ -309,6 +309,9 @@ setInterval(()=>{const el=document.getElementById('tmr');
   else el.style.display='none';},1000);
 
 function getHist(){try{return JSON.parse(localStorage.getItem('az104hist-2026-12-07')||'{}')}catch(e){return{}}}
+function getSeen(){try{return new Set(JSON.parse(localStorage.getItem('az104seen-v1')||'[]'))}catch(e){return new Set()}}
+function markSeen(u){const s=getSeen();if(s.has(u))return;s.add(u);try{localStorage.setItem('az104seen-v1',JSON.stringify([...s]))}catch(e){}}
+function resetSeen(){if(confirm('Start tracking again? All questions will count as not answered yet.')){try{localStorage.removeItem('az104seen-v1')}catch(e){}setup();}}
 function onlyDom(i){document.querySelectorAll('.dm').forEach((c,k)=>c.checked=k===i);}
 function persist(){if(S.browse)return;try{if(S.list.length&&S.i<S.list.length){const {sel,checked,...s}=S;localStorage.setItem('az104cur-2026-12-07',JSON.stringify(s));}else localStorage.removeItem('az104cur-2026-12-07');}catch(e){}}
 function loadCur(){try{const s=JSON.parse(localStorage.getItem('az104cur-2026-12-07')||'null');return s&&s.list&&s.i<s.list.length?s:null}catch(e){return null}}
@@ -322,7 +325,7 @@ function setup(){
   <h3>Domains</h3>${DOMAINS.map((d,i)=>`<label><input type="checkbox" class="dm" value="${d}" checked> ${d} (${Q.filter(q=>q.d===d).length}) <a href="#" onclick="onlyDom(${i});return false" style="font-size:12px;margin-left:6px">only this</a>${hist[d]?` <span class="hint">— your history: ${Math.round(hist[d].c/hist[d].n*100)}% of ${hist[d].n}</span>`:''}</label>`).join('')}
   ${weak?`<div class="fb no" style="margin-top:10px">⚠️ Your weakest area so far: <b>${weak}</b> <button class="p" style="margin-left:10px;padding:6px 14px" onclick="onlyDom(${DOMAINS.indexOf(weak)});start()">🎯 Practice it now</button></div>`:''}
   <h3>Options</h3>
-  <label>Question set: <select id="qset"><option value="pa" selected>Practice-assessment style (${Q.filter(q=>q.pa).length} questions)</option><option value="all">All questions (${Q.length})</option></select></label>
+  <label>Question set: <select id="qset"><option value="pa" selected>Practice-assessment style (${Q.filter(q=>q.pa).length} questions)</option><option value="all">All questions (${Q.length})</option><option value="new">Questions I haven't answered yet (${(s=>Q.filter(q=>!s.has(q.uid)).length)(getSeen())})</option></select></label><p class="hint">The quiz remembers which questions you have answered in this browser. <a href="#" onclick="resetSeen();return false">Reset answered questions</a></p>
   <label>Number of questions: <select id="cnt"><option value="10">10 (quick)</option><option value="25">25</option><option value="50" selected>50 (mock exam)</option><option value="0">All</option></select></label>
   <label><input type="checkbox" id="shopt" checked> Shuffle answer options</label>
   <label><input type="checkbox" id="exam"> Exam mode (no feedback until the end)</label>
@@ -346,8 +349,8 @@ function start(){
   if(!ds.length)return alert('Select at least one domain');
   const n=+document.getElementById('cnt').value;
   const W={[DOMAINS[0]]:22.5,[DOMAINS[1]]:17.5,[DOMAINS[2]]:22.5,[DOMAINS[3]]:17.5,[DOMAINS[4]]:12.5};
-  const paOnly=document.getElementById('qset').value==='pa',inSet=q=>!paOnly||q.pa;
-  const ck=Object.keys(CASES);let cq=paOnly?[]:Q.filter(q=>q.cs===ck[Math.floor(Math.random()*ck.length)]&&ds.includes(q.d));
+  const qset=document.getElementById('qset').value,paOnly=qset==='pa',seen=getSeen(),inSet=q=>(!paOnly||q.pa)&&(qset!=='new'||!seen.has(q.uid));
+  const ck=Object.keys(CASES);let cq=paOnly?[]:Q.filter(q=>q.cs===ck[Math.floor(Math.random()*ck.length)]&&ds.includes(q.d)&&inSet(q));
   if(n&&n<25)cq=[];
   const pool=d=>shuffle(Q.filter(q=>q.d===d&&!q.cs&&inSet(q)));
   let l=[];
@@ -356,6 +359,7 @@ function start(){
     ds.forEach((d,i)=>{const k=i===ds.length-1?left:Math.round(rest*W[d]/sw);left-=k;l=l.concat(pool(d).slice(0,k))});
     if(l.length<rest){const ex=shuffle(Q.filter(q=>ds.includes(q.d)&&!q.cs&&inSet(q)&&!l.includes(q)));l=l.concat(ex.slice(0,rest-l.length))}}
   l=shuffle(l).concat(cq);
+  if(!l.length)return alert('There are no questions left that you have not answered in the selected domains. Choose another question set, or reset your answered questions.');
   S={list:prep(l,document.getElementById('shopt').checked),i:0,res:{},histIds:[],exam:document.getElementById('exam').checked,end:Date.now()+l.length*2*60000};
   persist();show();
 }
@@ -415,7 +419,7 @@ function check(){
   else if(q.t==='yesno')ok=q.s.every((s,k)=>s.a===S.sel[k]);
   else if(q.t==='drop')ok=q.s.every((s,k)=>+S.sel[k]===s.a);
   else ok=q.ord.every((oi,k)=>+S.sel[k]===oi);
-  S.res[q.id]={ok,q};S.checked=true;persist();
+  S.res[q.id]={ok,q};S.checked=true;markSeen(q.uid);persist();
   if(S.exam)return next();
   if(q.t==='single'||q.t==='multi')document.querySelectorAll('.opt').forEach(e=>{const k=+e.dataset.k;if(q.a.includes(k))e.classList.add('correct');else if(q.t==='single'?S.sel===k:S.sel.includes(k))e.classList.add('wrong')});
   else if(q.t==='yesno')q.s.forEach((s,k)=>{document.getElementById((s.a?'y':'n')+k).classList.add('correct');if(S.sel[k]!==s.a)document.getElementById((S.sel[k]?'y':'n')+k).classList.add('wrong')});

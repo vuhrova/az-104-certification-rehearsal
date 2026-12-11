@@ -22,6 +22,7 @@ Every page is a standalone static HyperText Markup Language (HTML) file with emb
 The quiz is a single large page, so the first load may take a moment.
 
 - **Practice session:** pick domains, a question set and a length. Exam mode hides feedback until the end and adds a timer.
+- **New questions only:** choose the question set **Questions I haven't answered yet** to skip everything you already answered in this browser. Use **Reset answered questions** to start over.
 - **Browse all questions:** step through the whole pool, check answers, and keep notes.
 - **Grading:** every question is graded. Results are shown as a score out of 1000, and 700 is the passing score, as in the real exam.
 - **Screenshots:** some questions include screenshots or exhibits. These can be outdated if the Azure portal or a service changed recently, so always check the current Microsoft Learn documentation.
