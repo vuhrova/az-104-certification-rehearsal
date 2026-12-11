@@ -205,6 +205,19 @@ const importedBank = (() => {
   Q.forEach((q, i) => { q.uid = q.uid || `p${i + 1}`; });
   Q.push(...bank);
 
+  const LABS = [
+    ['Lab 1 - Prove access scope', /role-based-access-control|\/tag-resources|tag-policies|\/governance\/policy\/concepts\/scope/],
+    ['Lab 2 - Recover a blob', /soft-delete|versioning|point-in-time|storage-sas|create-account-sas|create-service-sas|define-stored-access-policy|user-delegation|delegate-access/],
+    ['Lab 3 - Read a deployment', /\/templates\/|\/bicep\/|deployment-history|what-if|export-template/],
+    ['Lab 4 - Explain a blocked connection', /network-security-group|udr-overview|virtual-networks-udr|ip-flow|connection-troubleshoot|next-hop|effective-security|diagnose-network|network-watcher\/(?!traffic|vnet-flow|nsg-flow)/],
+    ['Lab 5 - Detect and recover', /azure-monitor\/(alerts|essentials\/metrics|metrics|fundamentals\/activity|essentials\/activity|platform\/activity)|action-groups|backup-azure-arm-restore|backup-azure-restore|restore-files|\/backup\/backup-azure-vms/]
+  ];
+  Q.forEach(q => {
+    const urls = q.ln.map(l => l[1]).join(' ');
+    const i = LABS.findIndex(([, rx]) => rx.test(urls));
+    if (i >= 0) q.lab = LABS[i][0];
+  });
+
   function label(q) {
     const m = /t(\d+)-q(\d+)$/.exec(q.uid);
     return m ? `T${m[1]}-Q${m[2]}` : q.uid.toUpperCase();
@@ -325,7 +338,7 @@ function setup(){
   <h3>Domains</h3>${DOMAINS.map((d,i)=>`<label><input type="checkbox" class="dm" value="${d}" checked> ${d} (${Q.filter(q=>q.d===d).length}) <a href="#" onclick="onlyDom(${i});return false" style="font-size:12px;margin-left:6px">only this</a>${hist[d]?` <span class="hint">— your history: ${Math.round(hist[d].c/hist[d].n*100)}% of ${hist[d].n}</span>`:''}</label>`).join('')}
   ${weak?`<div class="fb no" style="margin-top:10px">⚠️ Your weakest area so far: <b>${weak}</b> <button class="p" style="margin-left:10px;padding:6px 14px" onclick="onlyDom(${DOMAINS.indexOf(weak)});start()">🎯 Practice it now</button></div>`:''}
   <h3>Options</h3>
-  <label>Question set: <select id="qset"><option value="pa" selected>Practice-assessment style (${Q.filter(q=>q.pa).length} questions)</option><option value="all">All questions (${Q.length})</option><option value="new">Questions I haven't answered yet (${(s=>Q.filter(q=>!s.has(q.uid)).length)(getSeen())})</option></select></label><p class="hint">The quiz remembers which questions you have answered in this browser. <a href="#" onclick="resetSeen();return false">Reset answered questions</a></p>
+  <label>Question set: <select id="qset"><option value="pa" selected>Practice-assessment style (${Q.filter(q=>q.pa).length} questions)</option><option value="all">All questions (${Q.length})</option><option value="labs">Hands-on lab topics (${Q.filter(q=>q.lab).length})</option><option value="new">Questions I haven't answered yet (${(s=>Q.filter(q=>!s.has(q.uid)).length)(getSeen())})</option></select></label><p class="hint">The quiz remembers which questions you have answered in this browser. <a href="#" onclick="resetSeen();return false">Reset answered questions</a></p>
   <label>Number of questions: <select id="cnt"><option value="10">10 (quick)</option><option value="25">25</option><option value="50" selected>50 (mock exam)</option><option value="0">All</option></select></label>
   <label><input type="checkbox" id="shopt" checked> Shuffle answer options</label>
   <label><input type="checkbox" id="exam"> Exam mode (no feedback until the end)</label>
@@ -349,7 +362,7 @@ function start(){
   if(!ds.length)return alert('Select at least one domain');
   const n=+document.getElementById('cnt').value;
   const W={[DOMAINS[0]]:22.5,[DOMAINS[1]]:17.5,[DOMAINS[2]]:22.5,[DOMAINS[3]]:17.5,[DOMAINS[4]]:12.5};
-  const qset=document.getElementById('qset').value,paOnly=qset==='pa',seen=getSeen(),inSet=q=>(!paOnly||q.pa)&&(qset!=='new'||!seen.has(q.uid));
+  const qset=document.getElementById('qset').value,paOnly=qset==='pa',seen=getSeen(),inSet=q=>(!paOnly||q.pa)&&(qset!=='new'||!seen.has(q.uid))&&(qset!=='labs'||q.lab);
   const ck=Object.keys(CASES);let cq=paOnly?[]:Q.filter(q=>q.cs===ck[Math.floor(Math.random()*ck.length)]&&ds.includes(q.d)&&inSet(q));
   if(n&&n<25)cq=[];
   const pool=d=>shuffle(Q.filter(q=>q.d===d&&!q.cs&&inSet(q)));
@@ -375,7 +388,7 @@ function show(){
   else if(q.t==='drop')body=`<table><tr><th>Area</th><th>Answer</th></tr>${q.s.map((s,k)=>`<tr id="dr${k}"><td><b>${esc(s.x)}</b></td><td><select onchange="ordset(${k},this.value)"><option value="">Select…</option>${s.o.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select></td></tr>`).join('')}</table>`;
   else body=`<p class="hint">Assign a step number to each action.</p>`+q.ord.map((oi,k)=>`<div class="ordrow" id="or${k}"><select onchange="ordset(${k},this.value)"><option value="">Step…</option>${q.o.map((_,s)=>`<option value="${s}">Step ${s+1}</option>`).join('')}</select><span>${q.o[oi]}</span></div>`).join('');
   app.innerHTML=`<div class="bar"><div style="width:${S.i/S.list.length*100}%"></div></div>
-  <div class="card"><div class="meta"><span class="tag">${q.d}</span><span class="hint">ID ${importedBank.label(q)}</span><span class="type">${q.cs?'Case study — ':''}${typeLbl}</span></div>
+  <div class="card"><div class="meta"><span class="tag">${q.d}</span>${q.lab?`<span class="type">${q.lab}</span>`:''}<span class="hint">ID ${importedBank.label(q)}</span><span class="type">${q.cs?'Case study — ':''}${typeLbl}</span></div>
   ${q.cs?`<details class="case" open><summary>📁 Case study: ${CASES[q.cs].t} (click to show / hide)</summary>${CASES[q.cs].h}</details>`:''}
   ${fq(q.q,!q.q2)}${q.tb?tbl(q.tb):''}${q.q2?fq(q.q2,true):''}${importedBank.figures(q)}<div id="body">${body}</div><div id="fb"></div>
   <div class="btns"><button class="p" id="chk" onclick="check()" disabled>${S.exam?'Submit answer':'Check answer'}</button>
